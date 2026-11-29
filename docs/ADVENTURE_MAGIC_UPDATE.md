@@ -1,0 +1,13 @@
+# Adventure magic — continuation
+
+Implements the first two adventure spells from Classic Reborn §25 and Living Kingdoms §20–22. There are now 26 functional spell definitions (24 combat, two adventure).
+
+- Town Portal: level four Earth, 16/12 mana; 300 movement (200 expert), nearest owned town at no/basic mastery; advanced/expert allows selecting any owned unoccupied town. A blocked nearest town cannot be skipped at basic mastery. Portal landing learns guild spells but does not restore spent mana. Distance uses Euclidean grid distance and ties use stable town ID. The current model has no alliances between players.
+- Dimension Door: level five Air, 25/20 mana; 300 movement (200 expert), 2/2/3/4 attempts per hero/day. Destination is within 9 cells east/west/south and 8 north. Must be a free land cell. Preview in fog does not inspect hidden terrain or occupancy. A failed hidden landing consumes movement, mana and a daily attempt but does not reveal the tile. Known invalid targets are rejected atomically. Boat and shoreline-specific behavior is not implemented. Both spells require positive remaining movement, a conservative boundary rule.
+- The spellbook supports scene-specific default tabs, filters by type and school, current mana/movement cost and daily attempts; city selection modal, map targeting/cancellation, authored icons and portal effects. Reduced motion disables new visual effects. Original icon-sheet indices have not been verified, so authored fallback icons are used.
+- All actions use the validated command path, including autosave, deterministic replay and old-save compatibility (missing usage fields are valid). Tactics excludes adventure spells. The experimental strategic planner considers portals for known reinforcement goals when expensive to reach on foot; no new tournament result is claimed.
+- Residents now learn appropriate spells after constructing a guild tier or improving Wisdom, and newly hired heroes learn eligible spells in their town. Existing deterministic guild lists and the earlier immediate refill on normal town entry are retained; this does not implement randomized guild stock or overnight-only mana recovery.
+
+References: https://heroes.thelazy.net/index.php/Town_Portal ; https://heroes.thelazy.net/index.php/Dimension_Door ; https://heroes.thelazy.net/index.php/Wisdom . Rules aim at Complete, not HotA.
+
+QA: 9 new adventure tests + 47 existing engine regression tests passed in a supplemental JavaScript module/test adapter. Three modified UI/render modules parsed. Native npm test, real browser interaction, visual screenshots, imported original spell assets, and new AI benchmarks have not yet been verified. Fly, Water Walk, Summon Boat, and other adventure spells are still pending.

@@ -25,3 +25,7 @@ New regression suite: `tests/living.test.mjs`. See raw QA logs; this is not an e
 - Green and gold dragons no longer share blanket magic immunity: immunity checks now use spell level for both direct and area magic.
 - Neutral guard objects with zero surviving troops are removed on simultaneous destruction rather than retained as empty guards.
 - Targetless combat spells are dispatched without requiring a target hex; Earthquake cannot be cast on the open field, by defenders, or against fully destroyed fortifications.
+
+- A hero already visiting a town learns eligible spells when a guild tier is constructed or Wisdom increases. Newly hired heroes learn available guild spells.
+- Adventure spells are excluded from tactical spell validation/AI; invalid hidden Dimension Door landings cannot teleport through blocked destinations, disclose tile state by hovering, or bypass daily accounting.
+- A stale map animation timeout cannot clear a newer animation. Map targeting cancels when changing screens or heroes.

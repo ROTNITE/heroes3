@@ -19,3 +19,6 @@ Not a full 0.2.0 release; see `docs/UPDATE_0.2.0.md` for remaining content and v
 
 ### Combat magic continuation
 - Added Armageddon (global damage, including friendly troops) and Earthquake (persistent damage to distinct fortification parts), level-aware green/gold dragon immunity, spellbook icons, optional original icon mappings, tactical enumeration and fallback impact effects. Removed empty neutral guards after simultaneous army destruction. Seven new spell tests and 40 existing engine tests passed in the supplemental JS adapter; native/browser verification pending.
+
+### Adventure magic continuation
+- Town Portal and Dimension Door, mastery-dependent mana/movement costs and daily limits, spell type filters, city selection, map target mode, portal effects, guild learning on construction/Wisdom/hire, save validation and experimental portal reinforcement logic. 56 engine checks passed in supplemental JS adapter; native/browser verification pending.
