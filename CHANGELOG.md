@@ -10,3 +10,6 @@
 - Kept dependency-free HTML/Canvas engine and improved port handling. Documentation and regression tests updated.
 
 Not a full 0.2.0 release; see `docs/UPDATE_0.2.0.md` for remaining content and visual limitations.
+
+### Equipment continuation
+- Expanded catalogue to 64 definitions, signed multi-stat and utility bonuses, rarity loot, fourteen equipment slots, item illustration placeholders, drag-and-drop, and equipment-aware AI. Six new engine tests pass in supplementary JS adapter; native/browser verification pending.

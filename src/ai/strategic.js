@@ -1,3 +1,4 @@
+import {equipImproves,artifactScore,equipmentSlot} from '../game/artifacts.js';
 import {BUILDINGS,CREATURES,RES} from '../game/content.js';
 import {ownHeroes,ownTowns,visible,pathfind,armyPower,passable,objAt,townAt,heroAt,cost,moveMax} from '../game/world.js';
 import {buildingReason,canPay,applyCommand,townIncome} from '../game/rules.js';
@@ -10,7 +11,7 @@ export function strategicDecision(s,{exclude=[]}={}){
   const choices=[];const add=(command,score,reason)=>{if(Number.isFinite(score))choices.push({command,score,reason});};
   if(s.pendingResult)return {command:{kind:'result'},considered:[]};
   if(s.pendingChest)return {command:{kind:'chest',choice:p.resources.gold>4500?'xp':'gold'},considered:[]};
-  for(const h of hs){if(h.levelChoices.length)for(const skill of h.levelChoices[0])add({kind:'skill',hero:h.id,skill},1e5,'level');for(const a of h.bag)if(!h.equipment[a.slot]||h.equipment[a.slot].value<a.value)add({kind:'equip',hero:h.id,artifact:a.id},1000+a.value,'equipment');}
+  for(const h of hs){if(h.levelChoices.length)for(const skill of h.levelChoices[0])add({kind:'skill',hero:h.id,skill},1e5,'level');for(const a of h.bag)if(equipImproves(h,a))add({kind:'equip',hero:h.id,artifact:a.id,slot:equipmentSlot(h,a)},1000+artifactScore(a),'equipment');}
   for(const t of ts){
     const h=hs.find(h=>h.x===t.x&&h.y===t.y),threat=foes.reduce((v,e)=>Math.max(v,armyPower(e.army)/Math.max(2,Math.hypot(e.x-t.x,e.y-t.y))),0),near=threat>450;
     if(h||near){const army=h?.army||t.garrison;for(let i=7;i>=1;i--){const cid=t.faction+i+(t.buildings.includes('u'+i)?'u':''),v=CREATURES[cid];if(!t.buildings.includes('d'+i)||army.length>=7&&!army.some(a=>a.cid===cid))continue;const n=Math.min(t.pool[i-1],...Object.entries(v.cost).filter(([,n])=>n>0).map(([k,n])=>Math.floor(p.resources[k]/n)));if(n>0)add({kind:'recruit',town:t.id,...(h?{hero:h.id}:{}),cid,n},75+Math.min(70,n*v.cost.gold/70)+(near?30:0),'reinforce');}
@@ -42,6 +43,6 @@ export function experimentalAI(s,options){return strategicDecision(s,options).co
 // Do not promote an underperforming experimental strategy to the default.
 export function aiCommand(s,options={}){
   if(s.aiStrategy==='experimental')return experimentalAI(s,options);
-  const c=baselineAI(s);if(!(options.exclude||[]).some(e=>JSON.stringify(e)===JSON.stringify(c))){try{applyCommand(s,c,{record:false});return c}catch{}}
+  let c=baselineAI(s);if(!['result','chest','skill'].includes(c.kind)){const upgrades=ownHeroes(s).flatMap(h=>h.bag.filter(a=>a.artifactKey&&equipImproves(h,a)).map(a=>({h,a,slot:equipmentSlot(h,a)}))).sort((a,b)=>artifactScore(b.a)-artifactScore(a.a));if(upgrades.length){const {h,a,slot}=upgrades[0];c={kind:'equip',hero:h.id,artifact:a.id,slot};}}if(c.kind==='equip'){const h=ownHeroes(s).find(h=>h.id===c.hero),a=h?.bag.find(a=>a.id===c.artifact);if(!a||!equipImproves(h,a))return experimentalAI(s,options);c.slot=equipmentSlot(h,a);}if(!(options.exclude||[]).some(e=>JSON.stringify(e)===JSON.stringify(c))){try{applyCommand(s,c,{record:false});return c}catch{}}
   return experimentalAI(s,options);
 }
