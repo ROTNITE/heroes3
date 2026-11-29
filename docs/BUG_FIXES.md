@@ -11,3 +11,7 @@
 - DEF frame extraction uses two passes for common bounds; shadows included and peak decoded-frame memory bounded. Actual original archive compatibility still requires user-provided files.
 
 New regression suite: `tests/living.test.mjs`. See raw QA logs; this is not an exhaustive bug audit.
+
+## alpha.2 continuation
+- Vampire life drain is capped by actual HP lost; undead and nonliving targets cannot be drained. Combat hit events report actual HP lost rather than overkill. Reference: https://staroceans.org/hero3/Life_drain .
+- Friendly occupied destinations and fractional coordinates rejected. Capturing a second capitol removes the captured duplicate; captured mage guilds now work after combat. Equipment changes cap current mana at the new maximum.
