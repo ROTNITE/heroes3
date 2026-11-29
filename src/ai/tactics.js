@@ -1,3 +1,4 @@
+import {siegeApproach} from '../game/siege.js';
 import {CREATURES,SPELLS,spellCost} from '../game/content.js';
 import {active,alive,abilities,qty,reachable,attackPlans,spellTargetReason,applyBattle,distance,rangedOK,speed} from '../game/combat.js';
 
@@ -28,8 +29,9 @@ function utility(b,side){
     const near=Math.min(...enemies.map(v=>distance(u,v))),ranged=abilities(u).includes('ranged')&&u.shots>0;
     const buff=Object.keys(u.effects).reduce((n,k)=>n+(['haste','bless','shield','stone','precision','airshield','bloodlust'].includes(k)?0.035:-0.045),0);
     let p=u.hp*price(u)*(1+buff+(u.defend?.018:0));
+    const positional=b.fortifications?Math.min(u.hp*price(u),enemies.reduce((n,e)=>n+e.hp*price(e),0)):u.hp*price(u);
     if(ranged)p+=u.hp*price(u)*(near===1?-.13:.035);
-    else p+=u.hp*price(u)*.035*(1-Math.min(near,15)/15);
+    else p+=positional*.035*(1-Math.min(near,15)/15);
     value+=(u.side===side?1:-1)*p;
   }
   for(let i=0;i<2;i++)value+=(i===side?1:-1)*(b.heroes[i]?.mana||0)*2;
@@ -37,7 +39,8 @@ function utility(b,side){
 }
 function simulate(b,c){const copy=structuredClone(b);try{applyBattle(copy,c,()=>.5);return copy}catch{return null}}
 function candidates(b,side){const u=active(b),base=utility(b,side);return legalTactics(b).map(c=>{const next=simulate(b,c);if(!next)return null;let score=utility(next,side)-base;const v=next.units.find(v=>v.id===u.id);
-  if(c.kind==='move'&&alive(v)){const enemies=next.units.filter(v=>alive(v)&&v.side!==side);const nearest=(a)=>Math.min(...enemies.map(e=>distance(a,e)));if(!rangedOK(b,u))score+=(nearest(u)-nearest(v))*Math.max(4,qty(u)*1.5);if(abilities(u).includes('ranged')&&u.shots&&nearest(v)>nearest(u))score+=5;score-=.1;}
+  if(c.kind==='move'&&alive(v)){const enemies=next.units.filter(v=>alive(v)&&v.side!==side);const nearest=(a)=>Math.min(...enemies.map(e=>siegeApproach(next,{...u,x:a.x,y:a.y},e,distance)));if(!rangedOK(b,u))score+=(nearest(u)-nearest(v))*(b.fortifications?Math.min(Math.max(4,qty(u)*1.5),Math.max(1,enemies.reduce((n,e)=>n+e.hp*price(e),0)*.02)):Math.max(4,qty(u)*1.5));if(abilities(u).includes('ranged')&&u.shots&&nearest(v)>nearest(u))score+=5;score-=.1;}
+  if(b.fortifications&&c.kind==='attack'){const victim=b.units.find(e=>e.id===c.target),after=next.units.find(e=>e.id===c.target);if(victim&&after&&!alive(after))score+=Math.min(100,victim.hp*price(victim)*.35);}
   if(c.kind==='wait')score-=2;
   if(c.kind==='defend')score-=7;
   if(c.kind==='spell'&&score<=0)score-=50;
