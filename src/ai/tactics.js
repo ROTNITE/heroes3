@@ -28,9 +28,9 @@ function utility(b,side){
     const enemies=b.units.filter(v=>alive(v)&&v.side!==u.side);
     const near=Math.min(...enemies.map(v=>distance(u,v))),ranged=abilities(u).includes('ranged')&&u.shots>0;
     const buff=Object.keys(u.effects).reduce((n,k)=>n+(['haste','bless','shield','stone','precision','airshield','bloodlust'].includes(k)?0.035:-0.045),0);
-    let p=u.hp*price(u)*(1+buff+(u.defend?.018:0));
-    const positional=b.fortifications?Math.min(u.hp*price(u),enemies.reduce((n,e)=>n+e.hp*price(e),0)):u.hp*price(u);
-    if(ranged)p+=u.hp*price(u)*(near===1?-.13:.035);
+    const worth=u.hp*price(u),positional=b.fortifications?Math.min(worth,enemies.reduce((n,e)=>n+e.hp*price(e),0)):worth;
+    let p=worth+positional*(buff+(u.defend?.018:0));
+    if(ranged)p+=positional*(near===1?-.13:.035);
     else p+=positional*.035*(1-Math.min(near,15)/15);
     value+=(u.side===side?1:-1)*p;
   }
