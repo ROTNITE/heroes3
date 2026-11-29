@@ -19,10 +19,10 @@ This is a continuation of 0.1.0, not a finished replacement for Heroes III Compl
 | 20 | Ten additional functional combat spells, four school skills, costs, power, mass buffs, healing and chain damage. Adventure spells, exact mastery/duration/immunity semantics and many combat spells pending. |
 | 21–22 | Two-page grimoire, school filters, 22 original fallback icons, imported spell sheet, target selection and improved timing. Full individual effects and exact original icon layout pending. |
 | 23 | 17 skill definitions, pathfinding, intelligence, mysticism, sorcery, learning and schools wired into rules. Not all 28 skills or exact original effects. |
-| 24 | Existing four artifacts and slot system retained; 50 artifact goal not met. |
+| 24 | 64 equipment definitions (60 additional), 14 slots, functional signed multi-stat and utility bonuses, catalogue, drag/drop and opt-in loot; original art and combinations remain pending. See EQUIPMENT_UPDATE.md. |
 | 25–26 | Experimental strategic planner with threat, economy, resource, path and persistent goals, personality weights and validated action fallback. Benchmark underperformed; baseline retained by default. Personality chooser and more complete planning not done. |
 | 27–28 | Deterministic tactical simulation of legal commands, attack directions, spell evaluation, limited reply search, decision trace API. Baseline retained; 100+20 paired fixtures and strategic evaluation, not a proof of universal superiority. |
-| 29–30 | Existing battle mechanisms preserved; multi-direction melee and dragon breath alignment corrected, resurrection and school modifiers. Two-cell occupancy, morale/luck, complete walls/gates/machines and advanced siege remain pending. |
+| 29–30 | Existing battle mechanisms preserved; multi-direction melee and dragon breath alignment corrected, resurrection and school modifiers. Individual siege sections, gates, moat movement, automatic towers and catapult, defending garrison preservation, and basic faction-styled Canvas rendering added. Two-cell occupancy, morale/luck, exact moat damage, manual war machines, siege artwork and full parity remain pending. See SIEGE_UPDATE.md. |
 | 31–35 | Mounted heroes, imported original terrain/background support, town atmosphere, grimoire and hero/codex/journal UI. Full visual overhaul, minimap, drag and drop, weather/biomes not complete. |
 | 36 | Existing synthesizer preserved, local MP3 aliases corrected, SND extraction subset. Full creature SFX routing, crossfade, music per faction and volume-channel overhaul pending. |
 | 37 | Separate Classic and Living Kingdoms profiles; saved, expanded locations gated. Visual setting independent. Classic is not exact Complete. |
@@ -32,3 +32,6 @@ This is a continuation of 0.1.0, not a finished replacement for Heroes III Compl
 | 44–47 | P0/P1 foundations and several P2 features delivered; P0 visual quality and AI dominance not accepted as complete. P2/P3/P4 are not finished. |
 
 See `AI_BENCHMARK.md`, `ART_PIPELINE.md`, `BUG_FIXES.md`, and `QA/update-0.2.0/` for details. All artwork remains local/imported or independently created fallback artwork. Do not redistribute proprietary game data.
+
+### Continued siege QA
+Nine new siege tests and ten earlier regression tests passed in the supplemental JS adapter. The strong-attacker siege previously stalled; its regression now passes after capping defensive/position utility in sieges. Native tests, browser screenshots and repeat AI tournaments are not verified in this continuation.

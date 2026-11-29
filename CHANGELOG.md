@@ -13,3 +13,6 @@ Not a full 0.2.0 release; see `docs/UPDATE_0.2.0.md` for remaining content and v
 
 ### Equipment continuation
 - Expanded catalogue to 64 definitions, signed multi-stat and utility bonuses, rarity loot, fourteen equipment slots, item illustration placeholders, drag-and-drop, and equipment-aware AI. Six new engine tests pass in supplementary JS adapter; native/browser verification pending.
+
+### Siege continuation
+- Individual wall sections and gate, persistent destruction, moat stopping rules, automatic tower/catapult phase, garrison plus defending hero, siege-aware tactical scoring, distinct faction fallback siege visuals and impact effects, fortification inspection. Nine new siege tests and ten earlier regressions pass in restricted JS adapter; native/browser QA pending.

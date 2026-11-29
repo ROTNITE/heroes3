@@ -15,3 +15,9 @@ New regression suite: `tests/living.test.mjs`. See raw QA logs; this is not an e
 ## alpha.2 continuation
 - Vampire life drain is capped by actual HP lost; undead and nonliving targets cannot be drained. Combat hit events report actual HP lost rather than overkill. Reference: https://staroceans.org/hero3/Life_drain .
 - Friendly occupied destinations and fractional coordinates rejected. Capturing a second capitol removes the captured duplicate; captured mage guilds now work after combat. Equipment changes cap current mana at the new maximum.
+
+## Siege continuation
+- A town's visiting hero no longer hides the defending garrison; the armies retain distinct origin tags and return surviving units to the proper containers.
+- Fortifications track independent health; opening one breach no longer removes the entire wall's protection. Gate passability is side-aware and towers cannot fire after destruction.
+- Fixed siege-specific tactical stagnation where an overwhelming army defended indefinitely because its self-valued defensive bonus exceeded the value of all enemies.
+- Old animation timeout cannot clear a newer battle animation token.
