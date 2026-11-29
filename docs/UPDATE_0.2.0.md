@@ -1,6 +1,6 @@
 # The Living Kingdoms — 0.2.0-alpha.1
 
-This is a continuation of 0.1.0, not a finished replacement for Heroes III Complete. Scope is the 47-section update request. Existing JS/Canvas2D engine, commands, seed determinism, campaign, editor, hot seat, and offline build are retained. The complete user request is kept in `LIVING_KINGDOMS_SPEC.md` in the downloadable distribution. Current code supports three factions, 42 creatures, nine hero identities, 22 spells, 17 secondary-skill definitions, and five expanded-mode encounter types. Only a subset of exact original rules is implemented.
+This is a continuation of 0.1.0, not a finished replacement for Heroes III Complete. Scope is the 47-section update request. Existing JS/Canvas2D engine, commands, seed determinism, campaign, editor, hot seat, and offline build are retained. The complete user request is kept in `LIVING_KINGDOMS_SPEC.md` in the downloadable distribution. Current code supports three factions, 42 creatures, nine hero identities, 24 spells, 17 secondary-skill definitions, and five expanded-mode encounter types. Only a subset of exact original rules is implemented.
 
 ## Implementation matrix
 
@@ -16,8 +16,8 @@ This is a continuation of 0.1.0, not a finished replacement for Heroes III Compl
 | 13 | Faction-specific dwelling names, additional guild tiers, prerequisites and spells. Special faction buildings and a full graphical technology tree pending. |
 | 14–15 | Original terrain import mapping and five new expanded-mode locations. Existing world generation retained; full biome overhaul, coastal smoothing and broad object catalogue pending. |
 | 16–19 | Guarded ruin encounter with reward and four other sites; persistent visit history. No separate underground map, multi-stage quests, negotiation, legendary boss system or full neutral roster. |
-| 20 | Ten additional functional combat spells, four school skills, costs, power, mass buffs, healing and chain damage. Adventure spells, exact mastery/duration/immunity semantics and many combat spells pending. |
-| 21–22 | Two-page grimoire, school filters, 22 original fallback icons, imported spell sheet, target selection and improved timing. Full individual effects and exact original icon layout pending. |
+| 20 | Twelve additional functional combat spells (including Armageddon and siege Earthquake), four school skills, costs, power, mass buffs, healing and chain damage. Adventure spells, exact mastery/duration/immunity semantics and many combat spells pending. |
+| 21–22 | Two-page grimoire, school filters, 24 original fallback icons, imported spell sheet, target selection and improved timing. Full individual effects and exact original icon layout pending. |
 | 23 | 17 skill definitions, pathfinding, intelligence, mysticism, sorcery, learning and schools wired into rules. Not all 28 skills or exact original effects. |
 | 24 | 64 equipment definitions (60 additional), 14 slots, functional signed multi-stat and utility bonuses, catalogue, drag/drop and opt-in loot; original art and combinations remain pending. See EQUIPMENT_UPDATE.md. |
 | 25–26 | Experimental strategic planner with threat, economy, resource, path and persistent goals, personality weights and validated action fallback. Benchmark underperformed; baseline retained by default. Personality chooser and more complete planning not done. |
@@ -34,4 +34,7 @@ This is a continuation of 0.1.0, not a finished replacement for Heroes III Compl
 See `AI_BENCHMARK.md`, `ART_PIPELINE.md`, `BUG_FIXES.md`, and `QA/update-0.2.0/` for details. All artwork remains local/imported or independently created fallback artwork. Do not redistribute proprietary game data.
 
 ### Continued siege QA
-Nine new siege tests and ten earlier regression tests passed in the supplemental JS adapter. The strong-attacker siege previously stalled; its regression now passes after capping defensive/position utility in sieges. Native tests, browser screenshots and repeat AI tournaments are not verified in this continuation.
+Nine new siege tests and 31 earlier regression tests passed in the supplemental JS adapter. A separate Canvas mock exercise passed; seven new spell tests also passed, followed by the 40 engine regressions. The strong-attacker siege previously stalled; its regression now passes after capping defensive/position utility in sieges. Native tests, browser screenshots and repeat AI tournaments are not verified in this continuation.
+
+### Continued combat magic
+Armageddon and Earthquake are available from the combat spellbook, with targetless command validation and tactical AI enumeration. Earthquake modifies surviving fortification sections in the authoritative model. Green and gold dragon immunities now differ by spell level. See `COMBAT_MAGIC_UPDATE.md`.

@@ -16,3 +16,6 @@ Not a full 0.2.0 release; see `docs/UPDATE_0.2.0.md` for remaining content and v
 
 ### Siege continuation
 - Individual wall sections and gate, persistent destruction, moat stopping rules, automatic tower/catapult phase, garrison plus defending hero, siege-aware tactical scoring, distinct faction fallback siege visuals and impact effects, fortification inspection. Nine new siege tests and ten earlier regressions pass in restricted JS adapter; native/browser QA pending.
+
+### Combat magic continuation
+- Added Armageddon (global damage, including friendly troops) and Earthquake (persistent damage to distinct fortification parts), level-aware green/gold dragon immunity, spellbook icons, optional original icon mappings, tactical enumeration and fallback impact effects. Removed empty neutral guards after simultaneous army destruction. Seven new spell tests and 40 existing engine tests passed in the supplemental JS adapter; native/browser verification pending.

@@ -21,3 +21,7 @@ New regression suite: `tests/living.test.mjs`. See raw QA logs; this is not an e
 - Fortifications track independent health; opening one breach no longer removes the entire wall's protection. Gate passability is side-aware and towers cannot fire after destruction.
 - Fixed siege-specific tactical stagnation where an overwhelming army defended indefinitely because its self-valued defensive bonus exceeded the value of all enemies.
 - Old animation timeout cannot clear a newer battle animation token.
+
+- Green and gold dragons no longer share blanket magic immunity: immunity checks now use spell level for both direct and area magic.
+- Neutral guard objects with zero surviving troops are removed on simultaneous destruction rather than retained as empty guards.
+- Targetless combat spells are dispatched without requiring a target hex; Earthquake cannot be cast on the open field, by defenders, or against fully destroyed fortifications.
