@@ -11,7 +11,7 @@ export function legalTactics(b){
   const cells=reachable(b,u);
   for(const v of enemies)for(const p of attackPlans(b,u,v,cells))out.push({kind:'attack',target:v.id,...(!p.ranged?{from:{x:p.x,y:p.y}}:{})});
   for(const p of cells.values())if(p.cost)out.push({kind:'move',x:p.x,y:p.y});
-  if(h&&!b.cast[u.side])for(const spell of h.spells){const s=SPELLS[spell];if(!s||h.mana<spellCost(h,s))continue;if(['global','fortification'].includes(s.kind)){if(!spellTargetReason(b,u.side,spell,null))out.push({kind:'spell',spell});continue;}for(const v of b.units){
+  if(h&&!b.cast[u.side])for(const spell of h.spells){const s=SPELLS[spell];if(!s||s.kind==='adventure'||h.mana<spellCost(h,s))continue;if(['global','fortification'].includes(s.kind)){if(!spellTargetReason(b,u.side,spell,null))out.push({kind:'spell',spell});continue;}for(const v of b.units){
     if(spellTargetReason(b,u.side,spell,v))continue;
     if(s.kind==='heal'&&v.hp===v.initial||s.kind==='cure'&&v.hp===qty(v)*CREATURES[v.cid].hp&&!Object.keys(v.effects).length)continue;
     if(s.kind==='dispel'&&!Object.keys(v.effects).length)continue;

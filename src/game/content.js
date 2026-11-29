@@ -39,6 +39,10 @@ Object.assign(SPELLS,{
  armageddon:{name:'Армагеддон',school:'Огонь',level:4,cost:24,reducedCost:20,kind:'global',base:30,scale:50,baseByMastery:[30,60,120],desc:'Огонь поражает все отряды обеих сторон, кроме невосприимчивых к магии 4-го круга.'},
  earthquake:{name:'Землетрясение',school:'Земля',level:3,cost:20,reducedCost:17,kind:'fortification',desc:'Повреждает 2–4 различных уцелевших участка укреплений. Только для атакующего при осаде.'}
 });
+Object.assign(SPELLS,{
+ townPortal:{name:'Городской портал',school:'Земля',level:4,cost:16,reducedCost:12,kind:'adventure',desc:'Переносит героя в свой свободный город. Без продвинутой магии земли — только в ближайший. Требует 300/200 очков движения.'},
+ dimensionDoor:{name:'Дверь измерений',school:'Воздух',level:5,cost:25,reducedCost:20,kind:'adventure',desc:'Переносит героя на свободную клетку суши в радиусе 9 клеток (8 к северу). 2/3/4 применения за день. Требует 300/200 очков движения.'}
+});
 Object.assign(SKILLS,{air:'Магия воздуха',earth:'Магия земли',fire:'Магия огня',water:'Магия воды',mysticism:'Мистицизм',intelligence:'Интеллект',sorcery:'Волшебство',learning:'Обучение',pathfinding:'Поиск пути'});
 const schoolSkills={'Воздух':'air','Земля':'earth','Огонь':'fire','Вода':'water'};
 export const spellMastery=(h,s)=>s.school==='Все'?Math.max(0,...Object.values(schoolSkills).map(k=>h?.skills?.[k]||0)):h?.skills?.[schoolSkills[s.school]]||0;
@@ -49,4 +53,4 @@ export const dwellingName=(f,id)=>{const names={castle:['Сторожевой п
 export const SITES={learning:{name:'Камень познания',desc:'1000 опыта один раз для каждого героя.',art:'rock'},training:{name:'Лагерь наёмников',desc:'+1 к атаке один раз для каждого героя.',art:'mill'},stables:{name:'Конюшни',desc:'+400 очков передвижения до конца недели.',art:'horse'},shrine:{name:'Руническое святилище',desc:'Обучает ледяной молнии.',art:'well'},ruin:{name:'Склеп Пепельного короля',desc:'Охраняемые руины. Победа приносит артефакт и золото.',art:'necropolishouse'}};
 for(let i=2;i<=5;i++)BUILDINGS['mage'+i]={name:'Гильдия магов '+i,cost:{gold:1000,wood:5,ore:5,mercury:i*2,sulfur:i*2,crystal:i*2,gems:i*2},req:[i===2?'mage':'mage'+(i-1)],desc:'Открывает заклинания '+i+' уровня.'};
 export const guildLevel=t=>[5,4,3,2,1].find(i=>t.buildings.includes(i===1?'mage':'mage'+i))||0;
-export const guildSpells=t=>Object.entries(SPELLS).filter(([,s])=>s.level<=guildLevel(t)&&(s.kind!=='global'||t.faction==='necropolis'));
+export const guildSpells=t=>Object.entries(SPELLS).filter(([,s])=>s.level<=guildLevel(t)&&(s.kind!=='global'||t.faction==='necropolis')&&!(t.faction==='castle'&&s.level===5));

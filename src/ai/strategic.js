@@ -1,3 +1,4 @@
+import {adventureSpellReason,townPortalTargets,adventureMoveCost} from '../game/adventure-magic.js';
 import {equipImproves,artifactScore,equipmentSlot} from '../game/artifacts.js';
 import {BUILDINGS,CREATURES,RES} from '../game/content.js';
 import {ownHeroes,ownTowns,visible,pathfind,armyPower,passable,objAt,townAt,heroAt,cost,moveMax} from '../game/world.js';
@@ -31,6 +32,8 @@ export function strategicDecision(s,{exclude=[]}={}){
     for(const t of s.towns){if(!known(t.x,t.y))continue;const defender=foes.find(v=>v.x===t.x&&v.y===t.y);if(t.owner!==p.id&&power>1.5*(armyPower(t.garrison)+armyPower(defender?.army||[])))goal(t.x,t.y,100*style.war,'capture');if(t.owner===p.id){const nearby=foes.some(e=>Math.hypot(e.x-t.x,e.y-t.y)<6);const recruit=t.pool.reduce((n,x,i)=>n+x*CREATURES[t.faction+(i+1)].cost.gold,0);if(recruit>power*.35&&p.resources.gold>=1200||nearby)goal(t.x,t.y,nearby?100:Math.min(60,25+recruit/(power+1)*20),'reinforce town');}}
     for(const e of foes)if(power>armyPower(e.army)*1.45)goal(e.x,e.y,90*style.war,'intercept');
     for(let y=Math.max(0,h.y-8);y<Math.min(s.height,h.y+9);y++)for(let x=Math.max(0,h.x-8);x<Math.min(s.width,h.x+9);x++)if(passable(s,x,y)&&known(x,y)&&!objAt(s,x,y)&&!townAt(s,x,y)&&!heroAt(s,x,y)&&[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>x+dx>=0&&y+dy>=0&&x+dx<s.width&&y+dy<s.height&&!known(x+dx,y+dy)))goal(x,y,22*style.explore,'frontier');
+    // Portal is considered only for a meaningful known reinforcement goal.
+    if(!adventureSpellReason(s,h,'townPortal'))for(const {town:t,reason} of townPortalTargets(s,h)){if(reason)continue;const g=goals.find(g=>g.x===t.x&&g.y===t.y&&g.reason==='reinforce town');if(!g||Math.hypot(t.x-h.x,t.y-h.y)*75<adventureMoveCost(h,'townPortal')*2)continue;const path=pathfind(s,h,t.x,t.y);let travel=0,prev=h;for(const pos of path||[]){travel+=cost(s,prev,pos,h);prev=pos;}if(!path||travel>adventureMoveCost(h,'townPortal')*2)add({kind:'adventure-spell',hero:h.id,spell:'townPortal',town:t.id},g.value*.85,'portal reinforcement');}
     // Cheap bound before costly path searches. Prioritize a stable goal from the last move.
     const previous=s.aiGoals?.[h.id];goals.sort((a,b)=>b.value/(2+Math.hypot(b.x-h.x,b.y-h.y))-a.value/(2+Math.hypot(a.x-h.x,a.y-h.y)));
     for(const g of goals.slice(0,s.difficulty==='hard'?40:24)){const path=pathfind(s,h,g.x,g.y);if(!path?.length||cost(s,h,path[0])>h.move)continue;let prev=h,travel=0;for(const pos of path){travel+=cost(s,prev,pos,h);prev=pos;}let risk=foes.filter(e=>armyPower(e.army)>power*1.25).reduce((n,e)=>n+Math.max(0,6-Math.hypot(e.x-g.x,e.y-g.y))*4,0);const repeat=previous?.x===g.x&&previous?.y===g.y?1.12:1;add({kind:'move',hero:h.id,x:g.x,y:g.y},g.value*repeat/(.8+travel/moveMax(h))-risk,g.reason);}
