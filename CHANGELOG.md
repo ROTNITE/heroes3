@@ -22,3 +22,6 @@ Not a full 0.2.0 release; see `docs/UPDATE_0.2.0.md` for remaining content and v
 
 ### Adventure magic continuation
 - Town Portal and Dimension Door, mastery-dependent mana/movement costs and daily limits, spell type filters, city selection, map target mode, portal effects, guild learning on construction/Wisdom/hire, save validation and experimental portal reinforcement logic. 56 engine checks passed in supplemental JS adapter; native/browser verification pending.
+
+### Combat control continuation
+- Blind, Disrupting Ray, Counterstrike; reactivation after blind skip, permanent defense debuffs, extra retaliation quota, accurate base/royal griffin retaliations, spellbook target validation, actual defense/retaliation inspection and distinct Canvas effects. Total 29 spells. 90 supplemental checks passed; native/browser QA pending.

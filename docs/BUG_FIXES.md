@@ -29,3 +29,7 @@ New regression suite: `tests/living.test.mjs`. See raw QA logs; this is not an e
 - A hero already visiting a town learns eligible spells when a guild tier is constructed or Wisdom increases. Newly hired heroes learn available guild spells.
 - Adventure spells are excluded from tactical spell validation/AI; invalid hidden Dimension Door landings cannot teleport through blocked destinations, disclose tile state by hovering, or bypass daily accounting.
 - A stale map animation timeout cannot clear a newer animation. Map targeting cancels when changing screens or heroes.
+
+- Blind skips initiative automatically and restores a missed action exactly once when removed by damage/Cure/Dispel. Expert blind does not consume a retaliation on the awakening attack.
+- Base griffins no longer have unlimited retaliations; Counterstrike tracks its temporary additional quota separately.
+- Disrupting Ray persists through dispel and round changes; no longer possible for stale spell targeting to survive a non-spell battle action.
