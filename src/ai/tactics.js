@@ -11,7 +11,7 @@ export function legalTactics(b){
   const cells=reachable(b,u);
   for(const v of enemies)for(const p of attackPlans(b,u,v,cells))out.push({kind:'attack',target:v.id,...(!p.ranged?{from:{x:p.x,y:p.y}}:{})});
   for(const p of cells.values())if(p.cost)out.push({kind:'move',x:p.x,y:p.y});
-  if(h&&!b.cast[u.side])for(const spell of h.spells){const s=SPELLS[spell];if(!s||h.mana<spellCost(h,s))continue;for(const v of b.units){
+  if(h&&!b.cast[u.side])for(const spell of h.spells){const s=SPELLS[spell];if(!s||h.mana<spellCost(h,s))continue;if(['global','fortification'].includes(s.kind)){if(!spellTargetReason(b,u.side,spell,null))out.push({kind:'spell',spell});continue;}for(const v of b.units){
     if(spellTargetReason(b,u.side,spell,v))continue;
     if(s.kind==='heal'&&v.hp===v.initial||s.kind==='cure'&&v.hp===qty(v)*CREATURES[v.cid].hp&&!Object.keys(v.effects).length)continue;
     if(s.kind==='dispel'&&!Object.keys(v.effects).length)continue;
@@ -43,7 +43,7 @@ function candidates(b,side){const u=active(b),base=utility(b,side);return legalT
   if(b.fortifications&&c.kind==='attack'){const victim=b.units.find(e=>e.id===c.target),after=next.units.find(e=>e.id===c.target);if(victim&&after&&!alive(after))score+=Math.min(100,victim.hp*price(victim)*.35);}
   if(c.kind==='wait')score-=2;
   if(c.kind==='defend')score-=7;
-  if(c.kind==='spell'&&score<=0)score-=50;
+  if(c.kind==='spell'&&c.spell==='earthquake'&&b.fortifications){const f=b.fortifications,n=next.fortifications;const delta=f.sections.reduce((sum,p,i)=>sum+(p.hp-n.sections[i].hp)*18+(p.hp>0&&n.sections[i].hp===0?36:0),0)+f.towers.reduce((sum,p,i)=>sum+(p.hp-n.towers[i].hp)*25+(p.hp>0&&n.towers[i].hp===0?65:0),0);score+=delta;}if(c.kind==='spell'&&score<=0)score-=50;
   return {command:c,score,next};}).filter(Boolean).sort((a,d)=>d.score-a.score);}
 export function tacticalDecision(b,{depth=2,beam=3}={}){
   const u=active(b);if(!u)return {command:null,considered:[]};const side=u.side,rank=candidates(b,side);

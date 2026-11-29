@@ -35,14 +35,18 @@ const reducedCosts={arrow:4,lightning:8,haste:5,slow:5,bless:4,curse:5,shield:4,
 const damageBase={arrow:[10,20,30],lightning:[10,20,50],ice:[10,20,50],implosion:[100,200,300],meteor:[25,50,100],fireball:[15,30,60],frost:[15,30,60],chain:[25,50,100],cure:[10,20,30]};
 for(const [id,s] of Object.entries(SPELLS)){s.level=spellLevels[id];s.reducedCost=reducedCosts[id];s.baseByMastery=damageBase[id];s.mass=['buff','debuff','cure'].includes(s.kind);}
 SPELLS.arrow.school='Все';
+Object.assign(SPELLS,{
+ armageddon:{name:'Армагеддон',school:'Огонь',level:4,cost:24,reducedCost:20,kind:'global',base:30,scale:50,baseByMastery:[30,60,120],desc:'Огонь поражает все отряды обеих сторон, кроме невосприимчивых к магии 4-го круга.'},
+ earthquake:{name:'Землетрясение',school:'Земля',level:3,cost:20,reducedCost:17,kind:'fortification',desc:'Повреждает 2–4 различных уцелевших участка укреплений. Только для атакующего при осаде.'}
+});
 Object.assign(SKILLS,{air:'Магия воздуха',earth:'Магия земли',fire:'Магия огня',water:'Магия воды',mysticism:'Мистицизм',intelligence:'Интеллект',sorcery:'Волшебство',learning:'Обучение',pathfinding:'Поиск пути'});
 const schoolSkills={'Воздух':'air','Земля':'earth','Огонь':'fire','Вода':'water'};
 export const spellMastery=(h,s)=>s.school==='Все'?Math.max(0,...Object.values(schoolSkills).map(k=>h?.skills?.[k]||0)):h?.skills?.[schoolSkills[s.school]]||0;
 export const spellCost=(h,s)=>spellMastery(h,s)?s.reducedCost:s.cost;
-export const spellAmount=(h,s)=>Math.floor(((s.baseByMastery?.[Math.max(0,spellMastery(h,s)-1)]??s.base??0)+(s.scale||0)*(h.power||1))*(['damage','area','chain'].includes(s.kind)?1+.05*(h.skills?.sorcery||0):1));
+export const spellAmount=(h,s)=>Math.floor(((s.baseByMastery?.[Math.max(0,spellMastery(h,s)-1)]??s.base??0)+(s.scale||0)*(h.power||1))*(['damage','area','chain','global'].includes(s.kind)?1+.05*(h.skills?.sorcery||0):1));
 export const dwellingName=(f,id)=>{const names={castle:['Сторожевой пост','Башня лучников','Башня грифонов','Казармы','Монастырь','Тренировочная площадка','Портал славы'],rampart:['Конюшни кентавров','Дом гномов','Усадьба эльфов','Зачарованный источник','Роща дендроидов','Поляна единорогов','Драконьи утёсы'],necropolis:['Проклятый храм','Кладбище','Гробница душ','Поместье вампиров','Мавзолей','Зал тьмы','Склеп драконов']};return /^[du][1-7]$/.test(id)?(id[0]==='u'?'Улучшение · ':'')+names[f][Number(id[1])-1]:BUILDINGS[id]?.name||id;};
 // Adventure content is gated by profile, not visual style.
 export const SITES={learning:{name:'Камень познания',desc:'1000 опыта один раз для каждого героя.',art:'rock'},training:{name:'Лагерь наёмников',desc:'+1 к атаке один раз для каждого героя.',art:'mill'},stables:{name:'Конюшни',desc:'+400 очков передвижения до конца недели.',art:'horse'},shrine:{name:'Руническое святилище',desc:'Обучает ледяной молнии.',art:'well'},ruin:{name:'Склеп Пепельного короля',desc:'Охраняемые руины. Победа приносит артефакт и золото.',art:'necropolishouse'}};
 for(let i=2;i<=5;i++)BUILDINGS['mage'+i]={name:'Гильдия магов '+i,cost:{gold:1000,wood:5,ore:5,mercury:i*2,sulfur:i*2,crystal:i*2,gems:i*2},req:[i===2?'mage':'mage'+(i-1)],desc:'Открывает заклинания '+i+' уровня.'};
 export const guildLevel=t=>[5,4,3,2,1].find(i=>t.buildings.includes(i===1?'mage':'mage'+i))||0;
-export const guildSpells=t=>Object.entries(SPELLS).filter(([,s])=>s.level<=guildLevel(t));
+export const guildSpells=t=>Object.entries(SPELLS).filter(([,s])=>s.level<=guildLevel(t)&&(s.kind!=='global'||t.faction==='necropolis'));

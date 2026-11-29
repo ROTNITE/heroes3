@@ -58,4 +58,7 @@ export function siegePhase(b,rng,event=null){
   }
   b.wall=remainingWall(f);b.siegeEvents=entries;if(event)event.siegeEvents=entries;
 }
+// Earthquake affects individual surviving sections, sampled without replacement.
+export function quakeTargets(b){const f=b.fortifications;return f?[...f.sections,...f.towers].filter(p=>p.hp>0):[];}
+export function earthquake(b,mastery,rng,event){const targets=quakeTargets(b),hits=[];const n=Math.min(targets.length,mastery>=3?4:mastery===2?3:2);for(let i=0;i<n;i++){const p=targets.splice(Math.min(targets.length-1,Math.floor(rng()*targets.length)),1)[0];p.hp--;hits.push({kind:'earthquake',part:p.id,x:p.x,y:p.y,damage:1,destroyed:p.hp===0});b.log.push('Землетрясение: '+fortificationName(p)+(p.hp===0?' — разрушено.':' −1 прочности.'));}b.wall=remainingWall(b.fortifications);b.siegeEvents=hits;event.siegeEvents=hits;return hits;}
 export function validFortifications(b){const f=b.fortifications;if(!f)return true;if(!b.siege||f.version!==1||!['fort','citadel','castle'].includes(f.level)||!Array.isArray(f.sections)||!Array.isArray(f.towers)||f.sections.length!==5||f.towers.length!==({fort:0,citadel:1,castle:3})[f.level]||!Number.isSafeInteger(f.shots)||f.shots<0||f.shots>24||!Number.isSafeInteger(f.structures)||f.structures<1)return false;const ids=new Set;for(const p of [...f.sections,...f.towers]){if(ids.has(p.id)||!Number.isInteger(p.hp)||!Number.isInteger(p.maxHp)||p.hp<0||p.hp>p.maxHp||p.maxHp<1)return false;ids.add(p.id);}return b.wall===remainingWall(f);}
