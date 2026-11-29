@@ -78,3 +78,8 @@
 3. H3M/H3C, карта с подземельем и транспортом, полные объекты, условия победы/поражения и кампании.
 4. Полноценная осада, сетевой режим, расширенный редактор.
 5. GPU-пайплайн, профилирование, аудио, локализация, Windows и реальный мобильный QA.
+
+
+## 0.2.0-alpha.1 update
+
+The original 0.1.0 matrix above is historical. See [the 47-section Living Kingdoms matrix](UPDATE_0.2.0.md) for updated status. No untested original-game compatibility is marked complete.

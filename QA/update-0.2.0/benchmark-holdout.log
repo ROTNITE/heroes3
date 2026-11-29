@@ -1,0 +1,15 @@
+{"progress":20,"newWins":12,"oldWins":8,"draws":0,"errors":0}
+{"progress":40,"newWins":22,"oldWins":18,"draws":0,"errors":0}
+TACTICAL {"cases":20,"offset":10000,"duels":40,"newWins":22,"oldWins":18,"draws":0,"errors":0,"newMs":12963.800095000002,"oldMs":105.15191100000389,"newActions":402,"oldActions":422,"newLoss":108379.91858141858,"oldLoss":116899.98326673327}
+STRATEGIC {"seed":51206,"side":0,"day":4,"winner":1,"newWin":false,"commands":211,"errors":0,"battles":9,"towns":[1,1],"gold":[3710,12160],"army":[0,2520],"ms":1498}
+STRATEGIC {"seed":51206,"side":1,"day":6,"winner":1,"newWin":true,"commands":230,"errors":0,"battles":8,"towns":[1,1],"gold":[12660,1060],"army":[0,9620],"ms":1257}
+STRATEGIC {"seed":82315,"side":0,"day":5,"winner":0,"newWin":true,"commands":246,"errors":0,"battles":10,"towns":[0,0],"gold":[7766,13860],"army":[5920,0],"ms":1781}
+STRATEGIC {"seed":82315,"side":1,"day":8,"winner":0,"newWin":false,"commands":300,"errors":0,"battles":9,"towns":[0,0],"gold":[2105,4966],"army":[9700,0],"ms":2058}
+STRATEGIC {"seed":70149,"side":0,"day":8,"winner":1,"newWin":false,"commands":307,"errors":0,"battles":8,"towns":[1,1],"gold":[0,11280],"army":[0,8700],"ms":3177}
+STRATEGIC {"seed":70149,"side":1,"day":21,"winner":1,"newWin":true,"commands":833,"errors":0,"battles":21,"towns":[1,1],"gold":[700,5780],"army":[0,6200],"ms":6557}
+STRATEGIC {"seed":88224,"side":0,"day":16,"winner":1,"newWin":false,"commands":502,"errors":0,"battles":14,"towns":[1,1],"gold":[0,25709],"army":[0,7770],"ms":2943}
+STRATEGIC {"seed":88224,"side":1,"day":61,"winner":null,"newWin":false,"commands":551,"errors":0,"battles":12,"towns":[0,1],"gold":[109220,51049],"army":[95180,70240],"ms":2244}
+STRATEGIC {"seed":101003,"side":0,"day":14,"winner":0,"newWin":true,"commands":416,"errors":0,"battles":10,"towns":[0,0],"gold":[2170,3727],"army":[13270,0],"ms":2937}
+STRATEGIC {"seed":101003,"side":1,"day":41,"winner":0,"newWin":false,"commands":1012,"errors":0,"battles":25,"towns":[0,0],"gold":[7087,3025],"army":[51640,0],"ms":6469}
+STRATEGIC {"seed":905337,"side":0,"day":37,"winner":1,"newWin":false,"commands":1114,"errors":0,"battles":20,"towns":[1,1],"gold":[15,15505],"army":[0,13400],"ms":11060}
+STRATEGIC {"seed":905337,"side":1,"day":61,"winner":null,"newWin":false,"commands":1901,"errors":0,"battles":57,"towns":[0,1],"gold":[3060,102025],"army":[0,83605],"ms":19722}

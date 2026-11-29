@@ -1,0 +1,16 @@
+# Siege: per-section fortifications and defending garrison
+
+Living Kingdoms §29–30; original specification §32. New battles use individual persistent sections: four destructible walls, two-HP gate, six permanent cells, moat for Citadel/Castle, one or three towers. Wall HP (2 or 3) and gate/tower HP (2) follow documented Complete tiers. Attackers cannot walk through intact gates; defenders can; flyers can cross intact structures but cannot land on them. Entering a moat stops further ground movement; leaving is possible next action. Ranged cover uses the particular wall crossing. AI path scoring favors actual breaches; positional utility in siege is capped by the opponent's value so proximity to weak enemies does not outweigh destroying them.
+
+Automatic round phase fires surviving towers first and then one catapult shot (24 maximum). Tower damage follows base-plus-structure range with simplified structure count. Catapult severity uses 10/60/30 no-skill distribution. Gate-first target selection is a deliberately simplified policy, not the original random targeting algorithm. No claim of exact parity for moat damage, wall geometry, automatic gate animation, Ballistics, manually controlled machines or original siege artwork.
+
+Visiting defending hero and garrison deploy together with distinct origin tags and nonoverlapping positions. If defender wins, survivors return to their own containers; a fallen visiting hero is removed without wiping surviving garrison. Victory transfers ownership only after all defending troops are defeated. Old in-progress saves without fortifications retain old battle behavior. New saves retain fortification damage and ammunition.
+
+References: https://heroes.thelazy.net/index.php/Fortifications ; https://heroes.thelazy.net/index.php/Wall ; https://heroes.thelazy.net/index.php/Arrow_Tower ; https://heroes.thelazy.net/index.php/Ballistics (Complete values, not HotA).
+
+QA: the original 9 siege tests, 6 equipment tests and 4 alpha2 tests now all pass (19/19) in the supplementary restricted-JS adapter. The failed strong-attacker siege exposed an overvalued defense bonus; capping tactical buff, defense and positioning bonuses by the opposing army's value in siege resolved that same fixture without modifying its setup. Not native Node/browser QA. Run npm test, npm run build and npm run test:e2e for native verification.
+
+## Rendering and interaction
+Three independently styled Canvas fallback palettes for Castle, Rampart and Necropolis; textured wall sections, gate, moat, standing/damaged/ruined towers, rubble, catapult trajectories, dust and tower projectiles. Rendering follows the saved section HP; reduced-motion mode disables the added projectile/dust effects. Hover and right-click display individual fortification durability, and the battle header shows breach count and ammunition. Added a synthesized impact sound without replacing existing music. These are authored fallback graphics, not original siege assets or browser-verified screenshots. The render module is covered by a mock-Canvas test; visual QA and original asset integration remain pending.
+
+Earthquake is now supported for the attacking hero against standing sections. See `COMBAT_MAGIC_UPDATE.md` for the deliberately simplified target model.

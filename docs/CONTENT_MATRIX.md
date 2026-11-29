@@ -134,3 +134,13 @@
 ## Способности
 
 Полёт, стрельба, двойная атака/выстрел, отсутствие ответа, дополнительные ответы, натиск, дыхание, иммунитет, вампиризм — Implemented с упрощениями. Флаг undead влияет на воскрешение/оживление. Остальные перечисленные в ТЗ способности — Not implemented. Полной индивидуальной проверки всех способностей нет.
+
+
+## 0.2.0-alpha.1 additions
+
+- Nine hero definitions: Roland, Valeska, Adela, Melodia, Kyrre, Mephala, Tamika, Isra, Sandro.
+- Ten additional spells: ice, implosion, meteor, frost, precision, airshield, bloodlust, weakness, cure, chain. Total 22.
+- Nine skill definitions: four schools, mysticism, intelligence, sorcery, learning, pathfinding. Total 17; exact effects incomplete.
+- Five opt-in sites: learning, training, stables, shrine, ruin.
+- Mage guild levels 2–5; Castle limited to 4. Faction-specific names for dwellings and upgrades.
+- 42 creatures, 3 factions, 4 artifacts (unchanged); distinct art IDs and local original DEF mappings.
