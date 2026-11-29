@@ -1,0 +1,6 @@
+node_modules/
+dist/
+assets/imported/*
+assets/atlases/imported*/
+assets/manifests/local*.json
+!assets/imported/.gitkeep

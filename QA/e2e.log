@@ -1,0 +1,19 @@
+
+> heroes-iii-classic-reborn@0.1.0 test:e2e
+> node tools/e2e.mjs
+
+Portable play.html: 4237 KiB
+battle start
+battle victory 680
+viewport 800 600 OK
+viewport 1280 720 OK
+viewport 1920 1080 OK
+viewport 2560 1440 OK
+viewport 3840 2160 OK
+viewport 3440 1440 OK
+viewport 844 390 OK
+viewport 390 844 OK
+AI turns and day 2 OK
+save slot reload OK
+Hot Seat handoff OK
+E2E PASS: menu, scenario, map, town build, recruit, hero, save, spell, battle victory, AI turns, viewports; JS errors: 0

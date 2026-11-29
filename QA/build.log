@@ -1,0 +1,6 @@
+
+> heroes-iii-classic-reborn@0.1.0 build
+> node tools/build.mjs
+
+Built dist/ — serve with npm run preview
+Portable play.html: 4237 KiB
