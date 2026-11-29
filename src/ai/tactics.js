@@ -15,6 +15,7 @@ export function legalTactics(b){
     if(spellTargetReason(b,u.side,spell,v))continue;
     if(s.kind==='heal'&&v.hp===v.initial||s.kind==='cure'&&v.hp===qty(v)*CREATURES[v.cid].hp&&!Object.keys(v.effects).length)continue;
     if(s.kind==='dispel'&&!Object.keys(v.effects).length)continue;
+    if(s.effect==='blind'&&v.effects.blind>=2)continue;
     out.push({kind:'spell',spell,target:v.id});
   }}
   if(!b.acted.includes(u.id))out.push({kind:'wait'});
@@ -27,7 +28,7 @@ function utility(b,side){
   for(const u of b.units.filter(alive)){
     const enemies=b.units.filter(v=>alive(v)&&v.side!==u.side);
     const near=Math.min(...enemies.map(v=>distance(u,v))),ranged=abilities(u).includes('ranged')&&u.shots>0;
-    const buff=Object.keys(u.effects).reduce((n,k)=>n+(['haste','bless','shield','stone','precision','airshield','bloodlust'].includes(k)?0.035:-0.045),0);
+    const buff=Object.keys(u.effects).reduce((n,k)=>n+(k==='blind'?-.22:['haste','bless','shield','stone','precision','airshield','bloodlust','counterstrike'].includes(k)?0.035:-0.045),0)-Math.min(.2,(u.defensePenalty||0)*.012);
     const worth=u.hp*price(u),positional=b.fortifications?Math.min(worth,enemies.reduce((n,e)=>n+e.hp*price(e),0)):worth;
     let p=worth+positional*(buff+(u.defend?.018:0));
     if(ranged)p+=positional*(near===1?-.13:.035);

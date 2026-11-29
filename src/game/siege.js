@@ -1,3 +1,4 @@
+import {wakeBlind} from './combat-effects.js';
 import {CREATURES} from './content.js';
 // Reference-inspired fortifications, projected onto the existing 15x11 grid.
 const wallRows=[1,3,7,9], wallX=10, gateY=5;
@@ -43,7 +44,7 @@ export function siegePhase(b,rng,event=null){
     const n=p.kind==='keep'?f.structures:Math.floor(f.structures/2),lo=(p.kind==='keep'?10:6)+2*n,hi=lo*2;
     const target=towerTarget(b,(lo+hi)/2);if(!target)break;
     const damage=Math.min(target.hp,lo+Math.floor(rng()*(hi-lo+1))),before=Math.ceil(target.hp/CREATURES[target.cid].hp);
-    target.hp-=damage;const hit={unit:target.id,damage,killed:before-Math.ceil(target.hp/CREATURES[target.cid].hp),x:target.x,y:target.y,source:p.id};
+    target.hp-=damage;if(damage>0)wakeBlind(b,target,event);const hit={unit:target.id,damage,killed:before-Math.ceil(target.hp/CREATURES[target.cid].hp),x:target.x,y:target.y,source:p.id};
     entries.push({kind:'tower',part:p.id,...hit});event?.hits.push(hit);
     b.log.push(fortificationName(p)+': '+damage+' урона.');
   }
@@ -56,7 +57,7 @@ export function siegePhase(b,rng,event=null){
       b.log.push('Катапульта: '+fortificationName(target)+(damage?' −'+damage+' прочности'+(target.hp===0?' (разрушено)':''):' — промах')+'.');
     }
   }
-  b.wall=remainingWall(f);b.siegeEvents=entries;if(event)event.siegeEvents=entries;
+  b.wall=remainingWall(f);b.siegeEvents=entries;if(event)event.siegeEvents=[...(event.siegeEvents||[]),...entries];
 }
 // Earthquake affects individual surviving sections, sampled without replacement.
 export function quakeTargets(b){const f=b.fortifications;return f?[...f.sections,...f.towers].filter(p=>p.hp>0):[];}
