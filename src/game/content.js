@@ -1,3 +1,4 @@
+import {EXTRA_ARTIFACTS} from './artifacts.js';
 export const RES=['gold','wood','ore','mercury','sulfur','crystal','gems'];
 export const RNAME={gold:'Золото',wood:'Древесина',ore:'Руда',mercury:'Ртуть',sulfur:'Сера',crystal:'Кристаллы',gems:'Самоцветы'};
 export const COLORS=['#d54032','#477dbb','#489761','#a584c4','#d4a348','#29a8ad','#cf7951','#a6a6a6'];
@@ -15,6 +16,7 @@ for(let i=1;i<=7;i++){BUILDINGS['d'+i]={name:'Жилище '+i+' уровня',c
 export const SPELLS={arrow:{name:'Волшебная стрела',school:'Воздух',cost:5,kind:'damage',base:10,scale:10,desc:'Прямой магический урон.'},lightning:{name:'Молния',school:'Воздух',cost:10,kind:'damage',base:10,scale:25,desc:'Удар электрического разряда.'},haste:{name:'Ускорение',school:'Воздух',cost:6,kind:'buff',effect:'haste',desc:'Скорость +3.'},slow:{name:'Замедление',school:'Земля',cost:6,kind:'debuff',effect:'slow',desc:'Скорость противника снижается.'},bless:{name:'Благословение',school:'Вода',cost:5,kind:'buff',effect:'bless',desc:'Максимальный урон.'},curse:{name:'Проклятие',school:'Огонь',cost:6,kind:'debuff',effect:'curse',desc:'Минимальный урон.'},shield:{name:'Щит',school:'Земля',cost:5,kind:'buff',effect:'shield',desc:'Снижение ближнего урона на 15%.'},stone:{name:'Каменная кожа',school:'Земля',cost:5,kind:'buff',effect:'stone',desc:'Защита +3.'},fireball:{name:'Огненный шар',school:'Огонь',cost:15,kind:'area',base:15,scale:10,desc:'Поражает всех рядом с выбранным гексом.'},resurrect:{name:'Воскрешение',school:'Земля',cost:20,kind:'heal',base:40,scale:50,desc:'Восстанавливает здоровье живого отряда.'},animate:{name:'Оживление мёртвых',school:'Земля',cost:15,kind:'heal',base:30,scale:50,desc:'Восстанавливает отряд нежити.'},dispel:{name:'Рассеивание',school:'Вода',cost:5,kind:'dispel',desc:'Снимает временные эффекты.'}};
 export const SKILLS={logistics:'Логистика',offense:'Нападение',archery:'Стрельба',armorer:'Доспехи',wisdom:'Мудрость',scouting:'Разведка',necromancy:'Некромантия',estates:'Поместья'};
 export const ARTIFACTS={sword:{name:'Меч пограничья',slot:'weapon',stat:'attack',value:2},shield:{name:'Щит хранителя',slot:'shield',stat:'defense',value:2},ring:{name:'Кольцо магистра',slot:'ring',stat:'power',value:1},boots:{name:'Сапоги странника',slot:'boots',stat:'move',value:200}};
+Object.assign(ARTIFACTS,EXTRA_ARTIFACTS);
 // Spell definitions for the implemented subset of Complete; no decorative spells.
 Object.assign(SPELLS,{
  ice:{name:'Ледяная молния',school:'Вода',cost:8,kind:'damage',base:10,scale:20,desc:'Прямой урон холодом.'},
