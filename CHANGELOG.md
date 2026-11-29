@@ -1,0 +1,12 @@
+# Changelog
+
+## 0.2.0-alpha.1 — The Living Kingdoms development preview
+
+- Added nine independently identified heroes, local import mappings for original portraits and mounted heroes, hero/creature visual separation and creature codex.
+- Added local sprite sheet and town layer extraction, SND metadata and selected WAV extraction, coherent frame bounds and town composition.
+- Expanded 12 to 22 combat spells and 8 to 17 skills, four schools, spellbook UI, guild tiers and new rule tests.
+- Separate Classic and Living Kingdoms profiles; five adventure encounter types and persistent journal, save v1 migration.
+- Expanded tactical action enumeration and bounded lookahead. Experimental strategic planner and its baseline comparison; baseline remains default because new strategy lost the development tournament.
+- Kept dependency-free HTML/Canvas engine and improved port handling. Documentation and regression tests updated.
+
+Not a full 0.2.0 release; see `docs/UPDATE_0.2.0.md` for remaining content and visual limitations.

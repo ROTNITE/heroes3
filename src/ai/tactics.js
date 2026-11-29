@@ -1,5 +1,5 @@
-import {CREATURES,SPELLS} from '../game/content.js';
-import {active,alive,abilities,qty,reachable,attackPlan,applyBattle,distance,rangedOK,speed} from '../game/combat.js';
+import {CREATURES,SPELLS,spellCost} from '../game/content.js';
+import {active,alive,abilities,qty,reachable,attackPlans,spellTargetReason,applyBattle,distance,rangedOK,speed} from '../game/combat.js';
 
 // Enumerate commands using the same validators as the player. Simulations never
 // touch the authoritative RNG or state. Stable ordering makes decisions reproducible.
@@ -7,14 +7,13 @@ export function legalTactics(b){
   const u=active(b);if(!u)return [];
   const enemies=b.units.filter(v=>alive(v)&&v.side!==u.side),h=b.heroes[u.side];
   const out=[];
-  for(const v of enemies)if(attackPlan(b,u,v))out.push({kind:'attack',target:v.id});
-  for(const p of reachable(b,u).values())if(p.cost)out.push({kind:'move',x:p.x,y:p.y});
-  if(h&&!b.cast[u.side])for(const spell of h.spells){const s=SPELLS[spell];if(!s||h.mana<s.cost)continue;for(const v of b.units){
-    if(!alive(v)&&s.kind!=='heal')continue;
-    if(['buff','heal'].includes(s.kind)&&v.side!==u.side||['damage','debuff'].includes(s.kind)&&v.side===u.side)continue;
-    if(s.kind==='heal'&&(v.hp===v.initial||abilities(v).includes('undead')!==(spell==='animate')))continue;
+  const cells=reachable(b,u);
+  for(const v of enemies)for(const p of attackPlans(b,u,v,cells))out.push({kind:'attack',target:v.id,...(!p.ranged?{from:{x:p.x,y:p.y}}:{})});
+  for(const p of cells.values())if(p.cost)out.push({kind:'move',x:p.x,y:p.y});
+  if(h&&!b.cast[u.side])for(const spell of h.spells){const s=SPELLS[spell];if(!s||h.mana<spellCost(h,s))continue;for(const v of b.units){
+    if(spellTargetReason(b,u.side,spell,v))continue;
+    if(s.kind==='heal'&&v.hp===v.initial||s.kind==='cure'&&v.hp===qty(v)*CREATURES[v.cid].hp&&!Object.keys(v.effects).length)continue;
     if(s.kind==='dispel'&&!Object.keys(v.effects).length)continue;
-    if(s.kind!=='dispel'&&abilities(v).includes('immune'))continue;
     out.push({kind:'spell',spell,target:v.id});
   }}
   if(!b.acted.includes(u.id))out.push({kind:'wait'});

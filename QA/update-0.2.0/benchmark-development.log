@@ -1,0 +1,23 @@
+{"progress":20,"newWins":11,"oldWins":9,"draws":0,"errors":0}
+{"progress":40,"newWins":21,"oldWins":19,"draws":0,"errors":0}
+{"progress":60,"newWins":31,"oldWins":29,"draws":0,"errors":0}
+{"progress":80,"newWins":43,"oldWins":37,"draws":0,"errors":0}
+{"progress":100,"newWins":55,"oldWins":45,"draws":0,"errors":0}
+{"progress":120,"newWins":66,"oldWins":54,"draws":0,"errors":0}
+{"progress":140,"newWins":77,"oldWins":63,"draws":0,"errors":0}
+{"progress":160,"newWins":86,"oldWins":74,"draws":0,"errors":0}
+{"progress":180,"newWins":97,"oldWins":83,"draws":0,"errors":0}
+{"progress":200,"newWins":108,"oldWins":92,"draws":0,"errors":0}
+TACTICAL {"cases":100,"duels":200,"newWins":108,"oldWins":92,"draws":0,"errors":0,"newMs":50805.09499199989,"oldMs":367.5779610000583,"newActions":1973,"oldActions":1990,"newLoss":504826.35622155626,"oldLoss":571589.3946830947}
+STRATEGIC {"seed":197903,"side":0,"day":10,"winner":1,"newWin":false,"commands":443,"errors":0,"battles":14,"towns":[1,1],"gold":[0,0],"army":[0,6480],"ms":2539}
+STRATEGIC {"seed":197903,"side":1,"day":7,"winner":1,"newWin":true,"commands":326,"errors":0,"battles":11,"towns":[1,1],"gold":[13260,3560],"army":[0,3020],"ms":1796}
+STRATEGIC {"seed":42,"side":0,"day":4,"winner":1,"newWin":false,"commands":207,"errors":0,"battles":8,"towns":[1,1],"gold":[9260,8660],"army":[0,2160],"ms":1167}
+STRATEGIC {"seed":42,"side":1,"day":19,"winner":1,"newWin":true,"commands":676,"errors":0,"battles":17,"towns":[1,1],"gold":[50,3280],"army":[0,14000],"ms":4545}
+STRATEGIC {"seed":2026,"side":0,"day":3,"winner":0,"newWin":true,"commands":168,"errors":0,"battles":8,"towns":[0,0],"gold":[8660,14300],"army":[5360,0],"ms":651}
+STRATEGIC {"seed":2026,"side":1,"day":9,"winner":0,"newWin":false,"commands":293,"errors":0,"battles":10,"towns":[0,0],"gold":[500,10265],"army":[9660,0],"ms":1380}
+STRATEGIC {"seed":7331,"side":0,"day":16,"winner":0,"newWin":true,"commands":408,"errors":0,"battles":13,"towns":[0,0],"gold":[5159,3025],"army":[17930,0],"ms":2343}
+STRATEGIC {"seed":7331,"side":1,"day":26,"winner":0,"newWin":false,"commands":862,"errors":0,"battles":21,"towns":[0,0],"gold":[2000,2039],"army":[5950,0],"ms":5720}
+STRATEGIC {"seed":80081,"side":0,"day":10,"winner":1,"newWin":false,"commands":418,"errors":0,"battles":14,"towns":[1,1],"gold":[40,20],"army":[0,9980],"ms":2057}
+STRATEGIC {"seed":80081,"side":1,"day":11,"winner":0,"newWin":false,"commands":398,"errors":0,"battles":12,"towns":[0,0],"gold":[2020,3020],"army":[9280,0],"ms":2136}
+STRATEGIC {"seed":99991,"side":0,"day":17,"winner":1,"newWin":false,"commands":664,"errors":0,"battles":17,"towns":[1,1],"gold":[27,5],"army":[0,11780],"ms":3849}
+STRATEGIC {"seed":99991,"side":1,"day":9,"winner":0,"newWin":false,"commands":295,"errors":0,"battles":8,"towns":[0,0],"gold":[1000,4235],"army":[15900,0],"ms":1427}

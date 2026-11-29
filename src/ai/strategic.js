@@ -1,3 +1,47 @@
-import{BUILDINGS,CREATURES}from'../game/content.js';import{ownHeroes,ownTowns,visible,pathfind,armyPower,passable,objAt,townAt,heroAt,cost}from'../game/world.js';import{buildingReason,canPay}from'../game/rules.js';
-export function aiCommand(s){let p=s.players[s.turn],hs=ownHeroes(s),ts=ownTowns(s);if(s.pendingResult)return{kind:'result'};if(s.pendingChest)return{kind:'chest',choice:'gold'};for(const h of hs)if(h.levelChoices.length)return{kind:'skill',hero:h.id,skill:h.levelChoices[0][0]};for(const h of hs)if(h.bag.length&&!h.equipment[h.bag[0].slot])return{kind:'equip',hero:h.id,artifact:h.bag[0].id};for(const t of ts){let h=hs.find(h=>h.x===t.x&&h.y===t.y);if(h){for(let i=7;i>=1;i--){let cid=t.faction+i+(t.buildings.includes('u'+i)?'u':''),v=CREATURES[cid],n=t.pool[i-1];while(n>0&&!canPay(p,v.cost,n))n--;if(n&&t.buildings.includes('d'+i)&&(h.army.length<7||h.army.some(a=>a.cid===cid)))return{kind:'recruit',town:t.id,hero:h.id,cid,n}}if(t.garrison.length&&h.army.length<7)return{kind:'transfer',town:t.id,hero:h.id,from:'garrison',slot:0,n:t.garrison[0].n}}for(const id of ['hall','d3','mage','d4','market','forge','city','d5','citadel','d6','castle','d7','capitol','u2','u1'])if(!buildingReason(s,t,id))return{kind:'build',town:t.id,building:id};if(!hs.length&&p.resources.gold>=2500&&!heroAt(s,t.x,t.y))return{kind:'hire',town:t.id}}
-for(const h of hs){if(h.move<75)continue;let candidates=[],power=armyPower(h.army);function add(x,y,value){if(x===h.x&&y===h.y||!visible(s,x,y))return;let path=pathfind(s,h,x,y);if(path?.length)candidates.push({x,y,value:value/(2+path.length)})}for(const o of s.objects){if(o.kind==='mine'&&o.owner!==s.turn)add(o.x,o.y,35);else if(['resource','artifact','chest'].includes(o.kind))add(o.x,o.y,20);else if(o.kind==='guard'&&power>armyPower(o.army)*1.5)add(o.x,o.y,26)}for(const t of s.towns){if(t.owner!==s.turn&&power>armyPower(t.garrison)*1.5)add(t.x,t.y,65);if(t.owner===s.turn&&t.pool.reduce((n,x)=>n+x,0)>10&&h.army.length<7&&p.resources.gold>1500)add(t.x,t.y,22)}for(const e of s.heroes)if(e.owner!==s.turn&&power>armyPower(e.army)*1.4)add(e.x,e.y,55);for(let y=Math.max(0,h.y-8);y<Math.min(s.height,h.y+9);y++)for(let x=Math.max(0,h.x-8);x<Math.min(s.width,h.x+9);x++)if(passable(s,x,y)&&visible(s,x,y)&&!objAt(s,x,y)&&!townAt(s,x,y)&&!heroAt(s,x,y)&&[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>x+dx>=0&&y+dy>=0&&x+dx<s.width&&y+dy<s.height&&!visible(s,x+dx,y+dy)))add(x,y,15);candidates.sort((a,b)=>b.value-a.value);for(const q of candidates){let path=pathfind(s,h,q.x,q.y);if(path&&path.length){let step=path[0];if(h.move>=cost(s,h,step))return{kind:'move',hero:h.id,x:q.x,y:q.y}}}}return{kind:'end'}}
+import {BUILDINGS,CREATURES,RES} from '../game/content.js';
+import {ownHeroes,ownTowns,visible,pathfind,armyPower,passable,objAt,townAt,heroAt,cost,moveMax} from '../game/world.js';
+import {buildingReason,canPay,applyCommand,townIncome} from '../game/rules.js';
+import {aiCommand as baselineAI} from './strategic-baseline.js';
+export {baselineAI};
+export const PERSONALITIES={conqueror:{war:1.35,economy:.85,explore:.8},guardian:{war:.85,economy:1.35,explore:.85},explorer:{war:.85,economy:1,explore:1.4},archmage:{war:1,economy:1.1,explore:1.05},necromancer:{war:1.2,economy:1,explore:1},opportunist:{war:1.1,economy:1.1,explore:1.1}};
+export function strategicDecision(s,{exclude=[]}={}){
+  const p=s.players[s.turn],hs=ownHeroes(s),ts=ownTowns(s),known=(x,y)=>visible(s,x,y,p.id),foes=s.heroes.filter(h=>h.owner!==p.id&&known(h.x,h.y));
+  const style=PERSONALITIES[p.personality]||PERSONALITIES[p.faction==='necropolis'?'necromancer':['conqueror','guardian','explorer','archmage','opportunist'][p.id%5]];
+  const choices=[];const add=(command,score,reason)=>{if(Number.isFinite(score))choices.push({command,score,reason});};
+  if(s.pendingResult)return {command:{kind:'result'},considered:[]};
+  if(s.pendingChest)return {command:{kind:'chest',choice:p.resources.gold>4500?'xp':'gold'},considered:[]};
+  for(const h of hs){if(h.levelChoices.length)for(const skill of h.levelChoices[0])add({kind:'skill',hero:h.id,skill},1e5,'level');for(const a of h.bag)if(!h.equipment[a.slot]||h.equipment[a.slot].value<a.value)add({kind:'equip',hero:h.id,artifact:a.id},1000+a.value,'equipment');}
+  for(const t of ts){
+    const h=hs.find(h=>h.x===t.x&&h.y===t.y),threat=foes.reduce((v,e)=>Math.max(v,armyPower(e.army)/Math.max(2,Math.hypot(e.x-t.x,e.y-t.y))),0),near=threat>450;
+    if(h||near){const army=h?.army||t.garrison;for(let i=7;i>=1;i--){const cid=t.faction+i+(t.buildings.includes('u'+i)?'u':''),v=CREATURES[cid];if(!t.buildings.includes('d'+i)||army.length>=7&&!army.some(a=>a.cid===cid))continue;const n=Math.min(t.pool[i-1],...Object.entries(v.cost).filter(([,n])=>n>0).map(([k,n])=>Math.floor(p.resources[k]/n)));if(n>0)add({kind:'recruit',town:t.id,...(h?{hero:h.id}:{}),cid,n},75+Math.min(70,n*v.cost.gold/70)+(near?30:0),'reinforce');}
+      if(h)for(let i=0;i<t.garrison.length;i++){const u=t.garrison[i];if(h.army.length<7||h.army.some(v=>v.cid===u.cid))add({kind:'transfer',town:t.id,hero:h.id,from:'garrison',slot:i,n:u.n},130,'transfer');}
+    }
+    for(const [id,b] of Object.entries(BUILDINGS))if(!buildingReason(s,t,id)){
+      let gain=id==='hall'?500:id==='city'?1000:id==='capitol'?2000:0;
+      let score=gain?35+gain*8/(b.cost.gold||1)*20*style.economy: id==='mage'?38+(p.personality==='archmage'?25:0): /^d/.test(id)?52+Number(id[1])*3: /^u/.test(id)?24+Number(id[1])*2: ['fort','citadel','castle'].includes(id)?25+(near?55:0):15;
+      if(['market','forge','mage','castle'].includes(id)&&t.buildings.includes('hall')&&!t.buildings.includes('city'))score+=18;
+      add({kind:'build',town:t.id,building:id},score,'development');
+    }
+    if(!hs.length&&p.resources.gold>=2500&&!heroAt(s,t.x,t.y)&&t.buildings.includes('tavern'))add({kind:'hire',town:t.id},500,'recover hero');
+  }
+  for(const h of hs){if(h.move<75)continue;const power=armyPower(h.army);let goals=[];
+    const goal=(x,y,value,reason)=>{if(x===h.x&&y===h.y||!known(x,y))return;goals.push({x,y,value,reason});};
+    for(const o of s.objects){if(!known(o.x,o.y))continue;if(o.kind==='mine'&&o.owner!==p.id)goal(o.x,o.y,45+(o.resource==='gold'?20:0),'income');else if(['resource','artifact','chest'].includes(o.kind))goal(o.x,o.y,26*style.explore,'loot');else if(o.kind==='guard'&&power>armyPower(o.army)*1.55)goal(o.x,o.y,25*style.war,'safe battle');else if(['learning','training','shrine'].includes(o.kind)&&!o.visited?.[h.id])goal(o.x,o.y,36*style.explore,'training');else if(o.kind==='stables'&&h.stablesWeek!==Math.floor((s.day-1)/7))goal(o.x,o.y,28*style.explore,'stables');else if(o.kind==='well'&&h.mana<h.knowledge*5)goal(o.x,o.y,18,'mana');}
+    for(const t of s.towns){if(!known(t.x,t.y))continue;const defender=foes.find(v=>v.x===t.x&&v.y===t.y);if(t.owner!==p.id&&power>1.5*(armyPower(t.garrison)+armyPower(defender?.army||[])))goal(t.x,t.y,100*style.war,'capture');if(t.owner===p.id){const nearby=foes.some(e=>Math.hypot(e.x-t.x,e.y-t.y)<6);const recruit=t.pool.reduce((n,x,i)=>n+x*CREATURES[t.faction+(i+1)].cost.gold,0);if(recruit>power*.35&&p.resources.gold>=1200||nearby)goal(t.x,t.y,nearby?100:Math.min(60,25+recruit/(power+1)*20),'reinforce town');}}
+    for(const e of foes)if(power>armyPower(e.army)*1.45)goal(e.x,e.y,90*style.war,'intercept');
+    for(let y=Math.max(0,h.y-8);y<Math.min(s.height,h.y+9);y++)for(let x=Math.max(0,h.x-8);x<Math.min(s.width,h.x+9);x++)if(passable(s,x,y)&&known(x,y)&&!objAt(s,x,y)&&!townAt(s,x,y)&&!heroAt(s,x,y)&&[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>x+dx>=0&&y+dy>=0&&x+dx<s.width&&y+dy<s.height&&!known(x+dx,y+dy)))goal(x,y,22*style.explore,'frontier');
+    // Cheap bound before costly path searches. Prioritize a stable goal from the last move.
+    const previous=s.aiGoals?.[h.id];goals.sort((a,b)=>b.value/(2+Math.hypot(b.x-h.x,b.y-h.y))-a.value/(2+Math.hypot(a.x-h.x,a.y-h.y)));
+    for(const g of goals.slice(0,s.difficulty==='hard'?40:24)){const path=pathfind(s,h,g.x,g.y);if(!path?.length||cost(s,h,path[0])>h.move)continue;let prev=h,travel=0;for(const pos of path){travel+=cost(s,prev,pos,h);prev=pos;}let risk=foes.filter(e=>armyPower(e.army)>power*1.25).reduce((n,e)=>n+Math.max(0,6-Math.hypot(e.x-g.x,e.y-g.y))*4,0);const repeat=previous?.x===g.x&&previous?.y===g.y?1.12:1;add({kind:'move',hero:h.id,x:g.x,y:g.y},g.value*repeat/(.8+travel/moveMax(h))-risk,g.reason);}
+  }
+  choices.sort((a,b)=>b.score-a.score);const rejected=new Set(exclude.map(c=>JSON.stringify(c)));
+  for(const a of choices){if(rejected.has(JSON.stringify(a.command)))continue;try{applyCommand(s,a.command,{record:false});return {command:a.command,considered:choices.slice(0,12)}}catch{}}
+  return {command:{kind:'end'},considered:choices.slice(0,12)};
+}
+export function experimentalAI(s,options){return strategicDecision(s,options).command;}
+// Do not promote an underperforming experimental strategy to the default.
+export function aiCommand(s,options={}){
+  if(s.aiStrategy==='experimental')return experimentalAI(s,options);
+  const c=baselineAI(s);if(!(options.exclude||[]).some(e=>JSON.stringify(e)===JSON.stringify(c))){try{applyCommand(s,c,{record:false});return c}catch{}}
+  return experimentalAI(s,options);
+}

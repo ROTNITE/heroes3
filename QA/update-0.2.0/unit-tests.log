@@ -1,0 +1,320 @@
+
+> heroes-iii-classic-reborn@0.2.0-alpha.1 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: seed deterministic, map connected across several seeds and sizes
+ok 1 - seed deterministic, map connected across several seeds and sizes
+  ---
+  duration_ms: 82.720593
+  type: 'test'
+  ...
+# Subtest: all 42 creature records valid
+ok 2 - all 42 creature records valid
+  ---
+  duration_ms: 0.731186
+  type: 'test'
+  ...
+# Subtest: damage difference and cap
+ok 3 - damage difference and cap
+  ---
+  duration_ms: 0.170356
+  type: 'test'
+  ...
+# Subtest: rejected transaction leaves state unchanged
+ok 4 - rejected transaction leaves state unchanged
+  ---
+  duration_ms: 14.92708
+  type: 'test'
+  ...
+# Subtest: construction costs, dependencies and daily restriction
+ok 5 - construction costs, dependencies and daily restriction
+  ---
+  duration_ms: 10.902695
+  type: 'test'
+  ...
+# Subtest: recruit pool, resources and actual army
+ok 6 - recruit pool, resources and actual army
+  ---
+  duration_ms: 3.812919
+  type: 'test'
+  ...
+# Subtest: daily income and weekly growth exactly once
+ok 7 - daily income and weekly growth exactly once
+  ---
+  duration_ms: 35.454752
+  type: 'test'
+  ...
+# Subtest: path movement consumes points and claims mine
+ok 8 - path movement consumes points and claims mine
+  ---
+  duration_ms: 4.537866
+  type: 'test'
+  ...
+# Subtest: fog of war, no movement through hidden or blocked cells
+ok 9 - fog of war, no movement through hidden or blocked cells
+  ---
+  duration_ms: 6.187009
+  type: 'test'
+  ...
+# Subtest: split merge and invariants
+ok 10 - split merge and invariants
+  ---
+  duration_ms: 5.770402
+  type: 'test'
+  ...
+# Subtest: artifact equip/unequip applies to state without duplicates
+ok 11 - artifact equip/unequip applies to state without duplicates
+  ---
+  duration_ms: 7.593867
+  type: 'test'
+  ...
+# Subtest: save round trip, corruption detection and replay
+ok 12 - save round trip, corruption detection and replay
+  ---
+  duration_ms: 23.39914
+  type: 'test'
+  ...
+# Subtest: hex topology and movement
+ok 13 - hex topology and movement
+  ---
+  duration_ms: 23.719886
+  type: 'test'
+  ...
+# Subtest: ranged attack updates HP, quantity and ammo
+ok 14 - ranged attack updates HP, quantity and ammo
+  ---
+  duration_ms: 4.348634
+  type: 'test'
+  ...
+# Subtest: retaliation happens only once and stack HP preserved
+ok 15 - retaliation happens only once and stack HP preserved
+  ---
+  duration_ms: 1.263549
+  type: 'test'
+  ...
+# Subtest: wait phase and defend
+ok 16 - wait phase and defend
+  ---
+  duration_ms: 1.336603
+  type: 'test'
+  ...
+# Subtest: spells consume mana, cannot cast twice in round, invalid side rejected
+ok 17 - spells consume mana, cannot cast twice in round, invalid side rejected
+  ---
+  duration_ms: 1.367273
+  type: 'test'
+  ...
+# Subtest: tactical AI terminates deterministic combat
+ok 18 - tactical AI terminates deterministic combat
+  ---
+  duration_ms: 1847.963964
+  type: 'test'
+  ...
+# Subtest: battle integration: neutral guard rewards once and experience
+ok 19 - battle integration: neutral guard rewards once and experience
+  ---
+  duration_ms: 234.688308
+  type: 'test'
+  ...
+# Subtest: Hot Seat handover, no daily income until all players end
+ok 20 - Hot Seat handover, no daily income until all players end
+  ---
+  duration_ms: 4.236755
+  type: 'test'
+  ...
+# Subtest: map player can transfer garrison and recruit new units
+ok 21 - map player can transfer garrison and recruit new units
+  ---
+  duration_ms: 3.003573
+  type: 'test'
+  ...
+# Subtest: LOD compressed and raw entries; bounds rejection
+ok 22 - LOD compressed and raw entries; bounds rejection
+  ---
+  duration_ms: 57.498528
+  type: 'test'
+  ...
+# Subtest: indexed and BGR PCX conversions
+ok 23 - indexed and BGR PCX conversions
+  ---
+  duration_ms: 0.746811
+  type: 'test'
+  ...
+# Subtest: DEF format 0 with margin and alpha
+ok 24 - DEF format 0 with margin and alpha
+  ---
+  duration_ms: 0.987292
+  type: 'test'
+  ...
+# Subtest: DEF format 1 with margin and alpha
+ok 25 - DEF format 1 with margin and alpha
+  ---
+  duration_ms: 0.324153
+  type: 'test'
+  ...
+# Subtest: DEF format 2 with margin and alpha
+ok 26 - DEF format 2 with margin and alpha
+  ---
+  duration_ms: 0.623984
+  type: 'test'
+  ...
+# Subtest: DEF format 3 with margin and alpha
+ok 27 - DEF format 3 with margin and alpha
+  ---
+  duration_ms: 0.219204
+  type: 'test'
+  ...
+# Subtest: PNG signature and dimensions
+ok 28 - PNG signature and dimensions
+  ---
+  duration_ms: 11.89656
+  type: 'test'
+  ...
+# Subtest: hero definitions and 42 distinct original DEF mappings
+ok 29 - hero definitions and 42 distinct original DEF mappings
+  ---
+  duration_ms: 5.209538
+  type: 'test'
+  ...
+# Subtest: legacy save migration preserves hero army and currency
+ok 30 - legacy save migration preserves hero army and currency
+  ---
+  duration_ms: 12.511492
+  type: 'test'
+  ...
+# Subtest: living sites are opt-in, deterministic, reachable, and do not overlap
+ok 31 - living sites are opt-in, deterministic, reachable, and do not overlap
+  ---
+  duration_ms: 38.502572
+  type: 'test'
+  ...
+# Subtest: adventure learning visit reward cannot be repeated immediately
+ok 32 - adventure learning visit reward cannot be repeated immediately
+  ---
+  duration_ms: 20.54719
+  type: 'test'
+  ...
+# Subtest: adventure training visit reward cannot be repeated immediately
+ok 33 - adventure training visit reward cannot be repeated immediately
+  ---
+  duration_ms: 18.437817
+  type: 'test'
+  ...
+# Subtest: adventure shrine visit reward cannot be repeated immediately
+ok 34 - adventure shrine visit reward cannot be repeated immediately
+  ---
+  duration_ms: 16.206625
+  type: 'test'
+  ...
+# Subtest: adventure stables visit reward cannot be repeated immediately
+ok 35 - adventure stables visit reward cannot be repeated immediately
+  ---
+  duration_ms: 16.204377
+  type: 'test'
+  ...
+# Subtest: new spell ice resolves damage and mana
+ok 36 - new spell ice resolves damage and mana
+  ---
+  duration_ms: 18.371346
+  type: 'test'
+  ...
+# Subtest: new spell implosion resolves damage and mana
+ok 37 - new spell implosion resolves damage and mana
+  ---
+  duration_ms: 2.690771
+  type: 'test'
+  ...
+# Subtest: new spell meteor resolves damage and mana
+ok 38 - new spell meteor resolves damage and mana
+  ---
+  duration_ms: 1.825689
+  type: 'test'
+  ...
+# Subtest: new spell frost resolves damage and mana
+ok 39 - new spell frost resolves damage and mana
+  ---
+  duration_ms: 1.633667
+  type: 'test'
+  ...
+# Subtest: new spell chain resolves damage and mana
+ok 40 - new spell chain resolves damage and mana
+  ---
+  duration_ms: 1.798514
+  type: 'test'
+  ...
+# Subtest: new spell precision changes effect state
+ok 41 - new spell precision changes effect state
+  ---
+  duration_ms: 1.401733
+  type: 'test'
+  ...
+# Subtest: new spell airshield changes effect state
+ok 42 - new spell airshield changes effect state
+  ---
+  duration_ms: 1.358643
+  type: 'test'
+  ...
+# Subtest: new spell bloodlust changes effect state
+ok 43 - new spell bloodlust changes effect state
+  ---
+  duration_ms: 2.239978
+  type: 'test'
+  ...
+# Subtest: new spell weakness changes effect state
+ok 44 - new spell weakness changes effect state
+  ---
+  duration_ms: 2.343391
+  type: 'test'
+  ...
+# Subtest: expert water mastery affects friendly stacks; cure removes curse but does not resurrect
+ok 45 - expert water mastery affects friendly stacks; cure removes curse but does not resurrect
+  ---
+  duration_ms: 1.902738
+  type: 'test'
+  ...
+# Subtest: resurrection restores fallen allied stack without duplication
+ok 46 - resurrection restores fallen allied stack without duplication
+  ---
+  duration_ms: 1.733372
+  type: 'test'
+  ...
+# Subtest: new strategic magic levels and town layers replace lower tiers
+ok 47 - new strategic magic levels and town layers replace lower tiers
+  ---
+  duration_ms: 1.643979
+  type: 'test'
+  ...
+# Subtest: SND table bounds and local resource classifier
+ok 48 - SND table bounds and local resource classifier
+  ---
+  duration_ms: 1.144566
+  type: 'test'
+  ...
+# Subtest: animation crop includes shadows and preserves dimensions
+ok 49 - animation crop includes shadows and preserves dimensions
+  ---
+  duration_ms: 0.515767
+  type: 'test'
+  ...
+# Subtest: tactical decisions deterministic and legal without mutating original state
+ok 50 - tactical decisions deterministic and legal without mutating original state
+  ---
+  duration_ms: 36.043675
+  type: 'test'
+  ...
+# Subtest: AI strategy defaults to tested baseline and opt-in choice survives save
+ok 51 - AI strategy defaults to tested baseline and opt-in choice survives save
+  ---
+  duration_ms: 5.000003
+  type: 'test'
+  ...
+1..51
+# tests 51
+# suites 0
+# pass 51
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2445.08521

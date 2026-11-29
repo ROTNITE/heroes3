@@ -1,0 +1,5 @@
+# QA — The Living Kingdoms 0.2.0-alpha.1
+
+51/51 Node tests passed (28 original + 23 new); dependency-free install and production build passed. Chromium E2E: menu, scenario, map, town build, recruit, hero, save, book, spell, battle victory, AI turns, eight viewport overflow checks, save slot reload, Hot Seat handoff. No page errors. Busy port tested with two real Node server processes. 3 default AI games: 1626 commands and 34 battles without invariant errors. 240 paired tactical fights and 24 strategic matches; 2 strategic timeouts, no reported command errors. See raw logs and `docs/AI_BENCHMARK.md`.
+
+`before-after` contains real snapshots from the original build and current E2E. These are not generated concept images. The screenshots are of fallback artwork; the actual original LOD graphics were not available. Original resource compatibility, 60 FPS, full game parity, and premium artwork quality are not verified. Viewport tests only measure horizontal overflow on the adventure map. Remaining scope is tracked in `docs/UPDATE_0.2.0.md`.

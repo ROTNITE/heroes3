@@ -1,0 +1,13 @@
+# Bug fixes — alpha.1
+
+- Imported dendroid base/upgrade DEF identities no longer reversed; each of 42 entries has an independent original-resource key.
+- Hero portraits are separated from creature art; hero identity survives saves, tavern recruitment and combat snapshots.
+- Save version 1 migration produces version 2 state on a new object; existing storage is not overwritten by decoding. Preserve army, money, RNG and old IDs.
+- Spell cost and target validation shared by UI, engine and tactical AI; add dead-stack resurrection guard and no duplicate queue entry. Opposing haste/slow and bless/curse replace one another; cure cannot resurrect.
+- Dragon breath follows the axial direction behind the melee target, not an arbitrary adjacent hex.
+- Expanded encounters are opt-in, with visit history and repeated reward protection. Stable bonus expires by week.
+- AI command refusals are not automatically treated as an entire turn failure; candidate commands are validated and rejected candidates can be excluded. Default baseline is preserved after poor experimental planner benchmark.
+- Server handles EADDRINUSE with bounded retry, reports actual loopback port. Local game remains Node/Python-independent in portable build.
+- DEF frame extraction uses two passes for common bounds; shadows included and peak decoded-frame memory bounded. Actual original archive compatibility still requires user-provided files.
+
+New regression suite: `tests/living.test.mjs`. See raw QA logs; this is not an exhaustive bug audit.
